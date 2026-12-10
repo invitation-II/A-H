@@ -575,7 +575,7 @@ body.started .controls{display:flex}
 #storyOverlay .panel:before{inset:-12% -10% !important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask-image:radial-gradient(ellipse at center,#000 50%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 50%,transparent 80%);background:radial-gradient(ellipse at center,#05101af0 0,#05101ae6 55%,#05101aaa 72%,transparent 90%) !important}
 
 /* ===== v3: boards live in a 3D layer that shares the camera (above the blurred scenery) ===== */
-#storyOverlay{perspective:900px !important;perspective-origin:50% 50% !important;overflow:hidden}
+#storyOverlay{perspective:900px !important;perspective-origin:50% 50% !important;overflow:visible !important}
 #boardWorld{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 #storyOverlay .panel:before{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;-webkit-mask-image:none !important;mask-image:none !important}
 
@@ -586,6 +586,11 @@ body.lite .o,body.lite .lamp{filter:none !important;box-shadow:none !important}
 body.lite .fog,body.lite .beam{display:none}
 body.lite #storyOverlay .panel,body.lite #storyOverlay #rsvp{text-shadow:0 1px 6px #000}
 body.lite .photo{-webkit-mask-image:none;mask-image:none;border-radius:50% !important}
+
+/* ===== anti-flicker for 3D boards (tile drop-outs on phone GPUs / iOS) ===== */
+#storyOverlay .panel,#storyOverlay #rsvp{will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate}
+#boardWorld{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#storyOverlay .panel:before{will-change:auto}
 </style>
 </head>
 <body>
